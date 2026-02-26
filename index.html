@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالم جوجو الخاص 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;800&family=Cairo:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --bg-dark: #050505;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; scroll-behavior: smooth; }
+
+        body {
+            /* إضافة صورة الخلفية للموقع بالكامل مع طبقة تعتيم */
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), 
+                        url("f956e35f-ff68-4a94-a494-7abda014cc55.jpg") no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* تأثير القلوب المتساقطة */
+        .heart {
+            position: fixed;
+            top: -10px;
+            color: var(--primary);
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 999;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+            padding: 100px 20px;
+        }
+
+        /* كارت الهيرو الشفاف (Glassmorphism) */
+        .hero-card {
+            width: 100%;
+            max-width: 500px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 50px;
+            padding: 100px 30px 50px;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+            position: relative;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .profile-pic {
+            position: absolute;
+            top: -75px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: url("1b83a7df-62b8-4026-9a1f-556fafd77ab4.jpg") no-repeat center center/cover;
+            border: 6px solid var(--border);
+            box-shadow: 0 0 30px var(--primary);
+        }
+
+        h1 { font-family: 'Cairo', sans-serif; font-size: 3.5rem; margin-bottom: 10px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+
+        /* العداد */
+        .timer {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .t-item {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px 10px;
+            border-radius: 25px;
+            border: 1px solid var(--border);
+            backdrop-filter: blur(5px);
+        }
+
+        .t-item span { display: block; font-size: 2rem; font-weight: 800; color: var(--primary); }
+
+        /* المعرض */
+        .section-title { font-size: 2.2rem; text-align: center; margin-bottom: 30px; text-shadow: 0 0 15px var(--primary); }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 30px;
+            height: 300px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s ease; }
+        .gallery-item:hover img { transform: scale(1.15); }
+
+        /* الشات */
+        .chat-screenshots { width: 100%; max-width: 600px; display: grid; gap: 30px; }
+        
+        .chat-bubble {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 40px;
+            border-right: 6px solid var(--primary);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s ease-out;
+        }
+
+        .chat-bubble.visible { opacity: 1; transform: translateY(0); }
+        
+        .chat-bubble img { width: 100%; border-radius: 20px; margin-top: 20px; border: 1px solid var(--border); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer { margin-top: 50px; opacity: 0.7; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="main-container">
+        
+        <div class="hero-card">
+            <div class="profile-pic"></div>
+            <h1>جوجو</h1>
+            <p style="color: var(--primary); font-weight: bold; font-size: 1.2rem;">حبيبتي ومليكتي للأبد ❤️</p>
+            
+            <div class="timer">
+                <div class="t-item"><span id="days">0</span> يوم</div>
+                <div class="t-item"><span id="hours">0</span> ساعة</div>
+                <div class="t-item"><span id="mins">0</span> دقيقة</div>
+            </div>
+
+            <p style="font-style: italic; font-size: 1.1rem; line-height: 1.6;">"أنتِ لستِ فقط في قلبي، أنتِ قلبي نفسه."</p>
+        </div>
+
+        <h2 class="section-title"> صور حبيبتي 📸</h2>
+        <div class="gallery">
+            <div class="gallery-item"><img src="7b8fc8fd-a307-40e9-85ff-b8f8aa10e8df.jpg"></div>
+            <div class="gallery-item"><img src="50029e42-2248-41aa-a26f-73c08b5eaf75.jpg"></div>
+            <div class="gallery-item"><img src="f956e35f-ff68-4a94-a494-7abda014cc55.jpg"></div>
+            <div class="gallery-item"><img src="9a64d4d0-e2f9-4d91-8c25-7f656cffb0f9.jpg"></div>
+        </div>
+
+        <h2 class="section-title">رسائل خلدها قلبي 💬</h2>
+        <div class="chat-screenshots">
+            <div class="chat-bubble">
+                <span style="color: var(--primary); font-weight: 800;">أحلى مسدج بعتيها:</span>
+                <img src="2935d42a-c0eb-458b-95af-917e79971e91.jpg">
+            </div>
+            <div class="chat-bubble">
+                <span style="color: var(--primary); font-weight: 800;">يوم ما قولتيلي..</span>
+                <img src="bdba36f1-c886-400d-a4ba-63831ae99f58.jpg">
+            </div>
+        </div>
+
+        <footer>صُنع بكل حب من أجلكِ فقط</footer>
+    </div>
+
+    <script>
+        // العداد الزمني: تم الضبط ليكون 46 يوم بتاريخ اليوم (26 فبراير 2026)
+        const startDate = new Date('2026-01-11T00:00:00'); 
+        
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+            
+            document.getElementById('days').innerText = Math.floor(diff / 86400000);
+            document.getElementById('hours').innerText = Math.floor((diff / 3600000) % 24);
+            document.getElementById('mins').innerText = Math.floor((diff / 60000) % 60);
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // وظيفة تساقط القلوب
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random() * 0.5 + 0.5;
+            document.getElementById('hearts-container').appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 400);
+
+        // تأثير ظهور العناصر عند التمرير
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.chat-bubble').forEach(b => observer.observe(b));
+    </script>
+</body>
+</html>
